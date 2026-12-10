@@ -64,6 +64,10 @@ def connect(path=None):
         conn.execute("PRAGMA busy_timeout=8000")
         conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA journal_mode=WAL")
+        # WAL remains durable across process crashes in NORMAL mode; avoiding
+        # a full fsync on every small audit-event commit keeps read-query
+        # interfaces well inside the millisecond budget.
+        conn.execute("PRAGMA synchronous=NORMAL")
         initialize(conn)
     except BaseException:
         conn.close()

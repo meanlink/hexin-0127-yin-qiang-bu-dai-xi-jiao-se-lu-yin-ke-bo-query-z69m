@@ -1,5 +1,6 @@
 """CLI and HTTP command table for 印腔 · 布袋戏角色录音可播查询."""
 from domain import characters, takes, licenses, captions, samples
+from domain import lesson
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -70,3 +71,31 @@ NO_REPLAY = NO_REPLAY | {'search-role-voice'}
 OPERATIONS['issue-voice-clip'] = (voice_catalogue.issue, TEAM)
 OPERATIONS['verify-voice-clip'] = (voice_catalogue.verify, ALL)
 NO_REPLAY = NO_REPLAY | {'issue-voice-clip','verify-voice-clip'}
+
+
+# Two-recording listening-class tickets.  The issue command keeps the generic
+# Idempotency-Key replay path enabled; lesson.issue also has a durable
+# lesson_ref/request-digest lookup for retries that omit the header.
+LESSON_READ_COMMANDS = {
+    'search-lesson-voice',
+    'select-lesson-pair',
+    'verify-lesson-ticket',
+    'inspect-lesson-ticket',
+    'list-lesson-tickets',
+    'search-dual-voice',
+    'verify-dual-voice-ticket',
+    'inspect-dual-voice-ticket',
+}
+OPERATIONS.update({
+    'search-lesson-voice': (lesson.search, ALL),
+    'select-lesson-pair': (lesson.search, ALL),
+    'issue-lesson-ticket': (lesson.issue, TEAM),
+    'verify-lesson-ticket': (lesson.verify, ALL),
+    'inspect-lesson-ticket': (lesson.inspect, ALL),
+    'list-lesson-tickets': (lesson.list_tickets, ALL),
+    'search-dual-voice': (lesson.search, ALL),
+    'issue-dual-voice-ticket': (lesson.issue, TEAM),
+    'verify-dual-voice-ticket': (lesson.verify, ALL),
+    'inspect-dual-voice-ticket': (lesson.inspect, ALL),
+})
+NO_REPLAY = NO_REPLAY | LESSON_READ_COMMANDS

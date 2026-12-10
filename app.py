@@ -16,6 +16,7 @@ def parser():
     root.add_argument("--database", help="Override the SQLite file for this invocation")
     commands = root.add_subparsers(dest="action", required=True)
     commands.add_parser("seed", help="Install demo records without resetting existing state")
+    commands.add_parser("seed-lesson", help="Install the 灯伯风灯双段听辨课 scenario")
     commands.add_parser("demo", help="Replay the business example in a temporary database")
     commands.add_parser("api", help="Serve the authenticated HTTP API")
     commands.add_parser("gateway", help="Forward HTTP traffic to the API container")
@@ -58,6 +59,12 @@ def main(argv=None):
             outcome = {"commands": dispatch.list_for(args.role)}
         elif args.action == "seed":
             outcome = seed(args.database)
+        elif args.action == "seed-lesson":
+            from domain.lesson_scenario import seed_lesson
+
+            with storage.transaction(args.database) as conn:
+                result = seed_lesson(conn)
+            outcome = {"status": "seeded", "result": result}
         elif args.action == "demo":
             outcome = demo()
         elif args.action == "health":
