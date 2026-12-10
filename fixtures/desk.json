@@ -1,0 +1,38 @@
+{
+  "characters": {
+    "ref": "old-lantern",
+    "name": "灯伯",
+    "lineage": "伏浪班",
+    "role_type": "老生"
+  },
+  "takes": {
+    "ref": "take-lantern",
+    "duration_ms": 7800,
+    "pitch_hz": 150,
+    "rasp": 57,
+    "cadence": 108,
+    "characters": "old-lantern"
+  },
+  "licenses": {
+    "ref": "voice-permit-lantern",
+    "territory": "馆内",
+    "end_ms": 6500,
+    "enabled": true,
+    "owner": "伏浪班",
+    "takes": "take-lantern"
+  },
+  "captions": {
+    "ref": "caption-lantern",
+    "start_ms": 1000,
+    "end_ms": 4600,
+    "caption": "且慢，风灯照见渡口。",
+    "takes": "take-lantern"
+  },
+  "samples": {
+    "ref": "sample-lantern",
+    "carrier": "soundcart-L7",
+    "read_enabled": true,
+    "licenses": "voice-permit-lantern",
+    "captions": "caption-lantern"
+  }
+}
